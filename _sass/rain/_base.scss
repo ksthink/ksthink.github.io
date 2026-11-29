@@ -26,6 +26,11 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
+::selection {
+  background-color: $default-color;
+  color: $background-color;
+}
+
 h1,
 h2,
 h3,
