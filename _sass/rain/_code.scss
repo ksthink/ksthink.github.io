@@ -10,6 +10,11 @@ code {
   font-size: 85%;
   padding: .25em .5em;
   font-weight: 500;
+
+  &::selection {
+    background-color: #c7254e;
+    color: $background-color;
+  }
 }
 
 pre {
