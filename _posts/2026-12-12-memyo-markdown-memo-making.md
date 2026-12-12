@@ -12,7 +12,7 @@ published: true
 - 앱: [memyo.ksthink.com](https://memyo.ksthink.com)
 - 저장소: [github.com/ksthink/memo_markdown](https://github.com/ksthink/memo_markdown)
 
-4월 7일 첫 커밋부터 지금까지 85개의 커밋이 쌓였다. 처음 사흘에 거의 다 만들었고, 그 뒤로는 쓰면서 걸리는 것을 하나씩 고쳤다. 이 글은 11월 중순까지의 기록이다. 12월에 크게 손본 저장과 동기화 이야기는 [다음 글](/2026-12-12/memyo-update-sync-and-safety)에 따로 적었다.
+4월 7일 첫 커밋부터 지금까지 97개의 커밋이 쌓였다. 처음 사흘에 거의 다 만들었고, 그 뒤로는 쓰면서 걸리는 것을 하나씩 고쳤다. 이 글은 11월 중순까지의 기록이다. 12월에 크게 손본 저장과 동기화 이야기는 [다음 글](/2026-12-12/memyo-update-sync-and-safety)에 따로 적었다.
 
 ![memyo 편집 화면](/images/memyo-editor.png)
 *편집 화면. 왼쪽은 노트 목록, 가운데는 편집기, 오른쪽 위는 제목으로 만든 목차다. 번호 목록은 단계마다 1. → 가. → ①로 바뀐다.*

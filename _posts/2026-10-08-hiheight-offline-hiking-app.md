@@ -11,7 +11,7 @@ published: true
 
 웹앱(MapLibre GL JS)과 iOS 네이티브 앱(MapLibre Native + SwiftUI)이 같은 저장소에서 **같은 지도 스타일과 같은 데이터 파이프라인**을 공유한다. 웹에서 설계·검증한 것을 네이티브가 그대로 받아 완성하는 구조다.
 
-- 웹앱: [hihi.ksthink.com](https://hihi.ksthink.com)
+- 웹앱: [hihike.metaphr.dev](https://hihike.metaphr.dev)
 - iOS: TestFlight 내부 테스터 배포 중 (`dev.metaphr.hiheight`)
 
 ## 세 가지 원칙

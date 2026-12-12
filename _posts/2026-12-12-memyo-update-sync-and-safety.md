@@ -9,7 +9,7 @@ published: true
 
 [지난 글](/2026-12-12/memyo-markdown-memo-making)은 11월까지의 memyo였다. 로그인은 안전해졌지만, 이미지는 새로고침하면 깨졌고, 두 기기에서 같은 노트를 고치면 나중에 저장한 쪽이 앞의 것을 덮었다. 인터넷이 끊긴 채로 쓰다 브라우저를 닫으면 쓴 글이 사라질 수도 있었다.
 
-12월 11일과 12일, 이틀 동안 커밋 28개로 그 구멍을 메웠다. 한 문장으로 줄이면 "어떤 경우에도 쓴 글이 사라지지 않게"다.
+12월 11일과 12일, 이틀 동안 커밋 32개로 그 구멍을 메웠다. 한 문장으로 줄이면 "어떤 경우에도 쓴 글이 사라지지 않게"다.
 
 - 앱: [memyo.ksthink.com](https://memyo.ksthink.com)
 - 저장소: [github.com/ksthink/memo_markdown](https://github.com/ksthink/memo_markdown)
