@@ -27,9 +27,9 @@ footer,
     margin: 1rem auto;
     white-space: nowrap;
 
-    // 35px doesn't fit "tech_blog | metaphr.dev" on a phone.
+    // 35px doesn't fit "tech_blog | metaphr.dev" and the search button on a phone.
     @media (max-width: 599px) {
-      font-size: 20px;
+      font-size: clamp(15px, 4.8vw, 20px);
     }
   }
 

@@ -9,8 +9,21 @@
         <a class="nav-title" href="{{ "/" | relative_url }}">tech_blog</a>
         <span class="nav-sep" aria-hidden="true">|</span>
         <a class="nav-title" href="https://metaphr.dev/">metaphr.dev</a>
+        <button class="nav-search" type="button" aria-label="검색" aria-haspopup="dialog">
+          <svg viewBox="0 0 12 12" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 1h4v1H3zM2 2h1v1H2zM7 2h1v1H7zM1 3h1v4H1zM8 3h1v4H8zM2 7h1v1H2zM7 7h1v1H7zM3 8h4v1H3zM8 8h2v1h1v2H9v-1H8z"/></svg>
+        </button>
       </div>
     </nav>
+
+    <dialog class="search-dialog" aria-label="검색">
+      <div class="search-dialog-body">
+        <div class="search-dialog-head">
+          <span>검색</span>
+          <button class="search-close" type="button" aria-label="닫기">&times;</button>
+        </div>
+        {% include search-form.html id="search-dialog-input" %}
+      </div>
+    </dialog>
 
     <main>
       {{ content }}
@@ -21,5 +34,7 @@
         &copy; metaphr.dev
       </span>
     </footer>
+
+    <script src="{{ "/assets/search.js" | relative_url }}?v={{ site.time | date: "%s" }}" defer></script>
   </body>
 </html>
