@@ -11,7 +11,7 @@ published: true
 
 - 소개: [metaphr.dev/app.html?id=bind](https://metaphr.dev/app.html?id=bind)
 
-![수서 목록 — 예산, 시트, 소장 여부](/images/bind-home.png)
+![수서 목록 — 예산, 시트, 소장 여부](/images/bind-home.webp)
 *수서 목록 화면. 위에는 예산과 시트, 왼쪽은 검색, 오른쪽은 담은 책의 표다.*
 
 화면은 단순하지만 책 한 권을 채우려면 외부 API 세 곳을 거쳐야 하고, 그중 하나는 한 번 묻는 데 10초가 걸린다. 이 글은 그 API들을 어떤 순서로 믿고, 실패를 어떻게 다루고, 느린 응답을 어떻게 덜 기다리게 했는지 정리한 기록이다.
@@ -43,7 +43,7 @@ _YEAR_RANGE_RE = re.compile(r"^(.+?)\s+(\d{4})\s*[-~]\s*(\d{4})$")
 
 API에 기간 검색이 없으니 100건을 받아 출간 연도로 거른다. 검색 결과가 많은 검색어는 100건 밖의 책이 빠질 수 있다. 숨기지 않고 화면에 "조회 100건 중 56건 표시 (전체 179건)"처럼 적어 둔다.
 
-![연도 범위 검색 결과](/images/bind-c-search.png)
+![연도 범위 검색 결과](/images/bind-c-search.webp){: loading="lazy"}
 *`깜냥 2021-2025`. 전체 179건 가운데 100건을 받아, 그 기간에 나온 56건을 남겼다.*
 
 ## 3. 주제명: 세 곳을 차례로 묻는다
@@ -89,7 +89,7 @@ return "일반"
 | `X` | 이미 소장 중 |
 | `-` | 확인하지 못함 |
 
-![소장 여부와 대상·주제명](/images/bind-c-grid.png)
+![소장 여부와 대상·주제명](/images/bind-c-grid.webp){: loading="lazy"}
 *왼쪽 끝 열이 소장 여부다. O는 초록, X는 빨강 바탕으로 칠한다.*
 
 처음에는 `-`가 없었다. 함수가 `bool`을 돌려주었고, 예외가 나면 `False`였다. 정보나루 응답은 건당 5~9초인데 타임아웃은 5초였다. 시간을 넘긴 조회는 `False`, 곧 "미소장"이 됐고 그 값이 30일 동안 캐시됐다. 이미 가진 책이 구입 대상 `O`로 표시되고 있었던 것이다. 그대로 발주하면 중복 구입이다.
@@ -105,7 +105,7 @@ def check_holdings(isbn13, lib_code) -> bool | None:
 
 대상 도서관은 계정마다 고른다. 후보는 정보나루 코드표에서 뽑은 전국 2,092관이고, 이름이 같은 도서관이 있어 주소를 함께 보여 준다. 소장 여부는 도서관마다 다르니 캐시 테이블의 기본키도 `(isbn, lib_code)` 복합키다. 처음에는 ISBN 하나였는데, 도서관을 고를 수 있게 하면서 마이그레이션했다.
 
-![대상 도서관 선택](/images/bind-c-library.png)
+![대상 도서관 선택](/images/bind-c-library.webp){: loading="lazy"}
 *대상 도서관. 이름으로 찾고 주소로 가린다.*
 
 ## 6. 느린 API를 덜 기다리게 하기
@@ -131,7 +131,7 @@ def check_holdings(isbn13, lib_code) -> bool | None:
 
 **상태를 보여 준다.** 헤더의 `?`를 누르면 세 API의 상태와 응답 시간이 뜬다. 느린 날에 사용자가 "앱이 고장 났나" 대신 "정보나루가 느리구나"를 알 수 있다.
 
-![API 상태](/images/bind-c-api.png)
+![API 상태](/images/bind-c-api.webp){: loading="lazy"}
 *세 API의 상태와 응답 시간.*
 
 ## 7. 알라딘 API 서비스 종료와 YES24 이전
@@ -175,12 +175,12 @@ return total % 10 == 0
 
 자동으로 채운 값은 틀릴 수 있다. 행마다 YES24 검색과 자관 소장 검색으로 가는 링크를 두 개 달았다. 의심스러운 행은 한 번에 원본을 열어 본다. Excel로 내보낼 때도 두 링크를 하이퍼링크로 넣고, 파일 이름과 워크시트 이름, 제목 줄에 시트 이름을 쓴다.
 
-![가격, ISBN, 링크](/images/bind-c-price.png)
+![가격, ISBN, 링크](/images/bind-c-price.webp){: loading="lazy"}
 *표의 오른쪽. 정가와 납품가, ISBN, YES24·자관 링크.*
 
 담은 책은 대상별·주제명별로 권수와 비율을 볼 수 있다. 목록이 어느 쪽으로 쏠려 있는지 한눈에 보인다.
 
-![통계](/images/bind-stats.png)
+![통계](/images/bind-stats.webp){: loading="lazy"}
 *통계. 대상별 비율과 주제명별 권수.*
 
 ## 남은 것

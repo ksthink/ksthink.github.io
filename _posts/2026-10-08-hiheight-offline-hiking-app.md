@@ -24,16 +24,16 @@ published: true
 
 ## 화면
 
-![탐험 탭 — 흑백 벡터 지도, 등고선과 음영기복, 하단 시트의 날씨](/images/hiheight-explore-light.png)
+![탐험 탭 — 흑백 벡터 지도, 등고선과 음영기복, 하단 시트의 날씨](/images/hiheight-explore-light.webp)
 *탐험 — 흑백 벡터 지도 위에 등고선·음영기복·봉우리. 하단 시트에 일출·일몰과 기상청 단기예보.*
 
-![탐험 탭 다크 모드 — 배경이 순수 검정이다](/images/hiheight-explore-dark.png)
+![탐험 탭 다크 모드 — 배경이 순수 검정이다](/images/hiheight-explore-dark.webp){: loading="lazy"}
 *같은 화면의 다크 모드. 배경을 순수 검정으로 두면 OLED에서 해당 픽셀이 꺼진다. 새벽 산행에서 눈도 덜 부시다.*
 
-![추천 탭 — 큐레이션 카드와 100대 명산 아코디언](/images/hiheight-recommend.png)
+![추천 탭 — 큐레이션 카드와 100대 명산 아코디언](/images/hiheight-recommend.webp){: loading="lazy"}
 *추천 — 운영자가 관리자 콘솔에서 만든 큐레이션 카드가 그대로 앱 화면이 된다. 아래는 100대 명산·블랙야크(BAC) 100·국립공원공단 공식탐방로.*
 
-![등반 탭 — 코스 카드와 등반 시작 버튼](/images/hiheight-climb.png)
+![등반 탭 — 코스 카드와 등반 시작 버튼](/images/hiheight-climb.webp){: loading="lazy"}
 *등반 — 코스를 고르면 거리·예상 시간·난이도·고도 그래프가 채워지고, 여기서 GPS 트래킹이 시작된다.*
 
 탭 순서가 곧 산행의 여정이다. **탐험(고르기) → 등반(실행) → 추천(구경) → 기록(회고).**

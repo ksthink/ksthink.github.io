@@ -11,9 +11,15 @@ layout: default
         <div class="catalogue-line"></div>
 
         <p>
-          {% assign content = post.content | strip_html %}
-          {% assign toc_start = content | split: '## 목차' | first %}
-          {{ toc_start | strip | truncatewords: 65 }}
+          {% comment %}
+            글의 description 이 있으면 그것을, 없으면 첫 문단만 보여 준다.
+            본문 전체를 자르면 표·목록·링크 글자가 붙어 이상한 문장이 된다.
+          {% endcomment %}
+          {% if post.description %}
+            {{ post.description | strip_html | strip }}
+          {% else %}
+            {{ post.excerpt | strip_html | remove: '[^1]' | remove: '[^2]' | remove: '[^3]' | normalize_whitespace | strip | truncate: 160 }}
+          {% endif %}
         </p>
 
       </div>

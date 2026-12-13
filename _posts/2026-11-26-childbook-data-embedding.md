@@ -12,7 +12,7 @@ published: true
 - 소개: [metaphr.dev/app.html?id=childbook](https://metaphr.dev/app.html?id=childbook)
 - 데모: [engbook.metaphr.dev](https://engbook.metaphr.dev/) (2026-11-26 기준 데이터로 고정)
 
-![의미 검색 — 잠자리에 읽어주는 동화](/images/childbook-semantic-bedtime.png)
+![의미 검색 — 잠자리에 읽어주는 동화](/images/childbook-semantic-bedtime.webp)
 *한국어로 "잠자리에 읽어주는 동화"를 의미 모드로 찾은 결과. Awake, asleep과 The Yawns are coming이 위에 온다.*
 
 이 글은 화면보다 그 아래, 데이터를 어디서 모았고 어떻게 다듬었고 어떻게 벡터로 만들었는지를 정리한다. 특히 임베딩은 한 번 잘못 만들었다가 고쳤는데, 그 과정이 이 글의 중심이다.
