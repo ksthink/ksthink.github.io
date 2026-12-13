@@ -6,7 +6,7 @@ layout: default
 
   <div class="post-info">
     {% if page.date %}
-      <time datetime="{{ page.date }}">{{ page.date | date: "%B %d, %Y" }}</time>
+      <time datetime="{{ page.date }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time>
     {% endif %}
   </div>
   <h1 class="post-title">
@@ -14,6 +14,14 @@ layout: default
   </h1>
 
   {{ content }}
+
+  {% if page.tags and page.tags.size > 0 %}
+    <ul class="post-tags" aria-label="태그">
+      {% for tag in page.tags %}
+        <li><a class="post-tag" href="{{ "/search/" | relative_url }}?q={{ tag | url_encode }}">#{{ tag }}</a></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
 
 </div>
 
@@ -45,7 +53,7 @@ layout: default
 
       {% if sameTagCount >= minCommonTags %}
         {% if relatedPostsExist == false %}
-          <h3>Related posts:</h3>
+          <h3>관련 글</h3>
           <ul>
         {% endif %}
         {% assign relatedPostsExist = true %}

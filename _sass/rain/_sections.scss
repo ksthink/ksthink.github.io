@@ -1,0 +1,96 @@
+// 첫 화면·/news/ 위의 탭 (글 / GeekNews 요약)
+.section-tabs {
+  display: flex;
+  gap: 1.5rem;
+  border-bottom: 1px solid $grey-2;
+  margin: 1rem 0 0;
+  padding-bottom: .6rem;
+  font-family: $display-font;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.section-tab {
+  color: $grey-1;
+  text-decoration: none;
+
+  &:hover {
+    color: tomato;
+    text-decoration: none;
+  }
+
+  &.current {
+    color: $default-shade;
+    box-shadow: 0 .6rem 0 -.35rem $default-shade;
+  }
+}
+
+.catalogue-empty {
+  padding: 2rem 0;
+}
+
+// /news/ 목록: 날짜와 그날의 제목만 한 줄씩
+.news-intro {
+  color: $grey-1;
+  font-family: $sans-serif;
+  margin: 1.5rem 0 .5rem;
+}
+
+.news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.news-item {
+  border-bottom: 1px solid $grey-2;
+
+  a {
+    color: $default-color;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    padding: .9rem 0;
+    text-decoration: none;
+
+    &:hover .news-title {
+      color: tomato;
+    }
+  }
+}
+
+.news-time {
+  color: $default-tint;
+  flex: 0 0 8.5rem;
+  font-family: $sans-serif;
+}
+
+.news-title {
+  flex: 1 1 16rem;
+  font-family: $body-serif;
+}
+
+// 글 끝의 태그
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+}
+
+.post-tag {
+  border: 1px solid $default-shade;
+  color: $default-shade;
+  display: inline-block;
+  font-family: $sans-serif;
+  font-size: .85rem;
+  padding: .1rem .5rem;
+
+  &:hover {
+    border-color: tomato;
+    color: tomato;
+    text-decoration: none !important;
+  }
+}

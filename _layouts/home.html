@@ -2,32 +2,56 @@
 layout: default
 ---
 
+{% comment %}
+  GeekNews 데일리 요약은 /news/ 에 따로 모으고, 여기에는 나머지 글만 보여 준다.
+  jekyll-paginate 는 걸러서 나누지 못하므로, 쪽 번호(paginator.page)만 빌려 와서
+  GeekNews 를 뺀 글을 직접 5개씩 자른다. 플러그인은 전체 글 수로 쪽을 만들기 때문에
+  뒤쪽에 빈 쪽이 생기는데, 아래 번호 줄은 걸러진 글 수로 계산하므로 그 쪽으로는 이어지지 않는다.
+{% endcomment %}
+{% assign per_page = site.paginate | default: 5 %}
+{% assign current_page = paginator.page | default: 1 %}
+{% assign first_index = current_page | minus: 1 | times: per_page %}
+{% assign last_index = first_index | plus: per_page %}
+{% assign shown = 0 %}
+{% assign main_count = 0 %}
+
+{% include section-tabs.html current="posts" %}
+
 <div class="catalogue">
-  {% for post in paginator.posts %}
-    <a href="{{ post.url | prepend: site.baseurl }}" class="catalogue-item">
-      <div>
-        <time datetime="{{ post.date }}" class="catalogue-time">{{ post.date | date: "%B %d, %Y" }}</time>
-        <h1 class="catalogue-title">{{ post.title }}</h1>
-        <div class="catalogue-line"></div>
+  {% for post in site.posts %}
+    {% if post.tags contains 'GeekNews' %}{% continue %}{% endif %}
+    {% if main_count >= first_index and main_count < last_index %}
+      {% assign shown = shown | plus: 1 %}
+      <a href="{{ post.url | prepend: site.baseurl }}" class="catalogue-item">
+        <div>
+          <time datetime="{{ post.date }}" class="catalogue-time">{{ post.date | date: "%Y년 %-m월 %-d일" }}</time>
+          <h1 class="catalogue-title">{{ post.title }}</h1>
+          <div class="catalogue-line"></div>
 
-        <p>
-          {% comment %}
-            글의 description 이 있으면 그것을, 없으면 첫 문단만 보여 준다.
-            본문 전체를 자르면 표·목록·링크 글자가 붙어 이상한 문장이 된다.
-          {% endcomment %}
-          {% if post.description %}
-            {{ post.description | strip_html | strip }}
-          {% else %}
-            {{ post.excerpt | strip_html | remove: '[^1]' | remove: '[^2]' | remove: '[^3]' | normalize_whitespace | strip | truncate: 160 }}
-          {% endif %}
-        </p>
+          <p>
+            {% comment %}
+              글의 description 이 있으면 그것을, 없으면 첫 문단만 보여 준다.
+              본문 전체를 자르면 표·목록·링크 글자가 붙어 이상한 문장이 된다.
+            {% endcomment %}
+            {% if post.description %}
+              {{ post.description | strip_html | strip }}
+            {% else %}
+              {{ post.excerpt | strip_html | remove: '[^1]' | remove: '[^2]' | remove: '[^3]' | normalize_whitespace | strip | truncate: 160 }}
+            {% endif %}
+          </p>
 
-      </div>
-    </a>
+        </div>
+      </a>
+    {% endif %}
+    {% assign main_count = main_count | plus: 1 %}
   {% endfor %}
+  {% if shown == 0 %}
+    <p class="catalogue-empty">이 쪽에는 글이 없어요. <a href="{{ "/" | relative_url }}">첫 쪽으로</a></p>
+  {% endif %}
 </div>
 
-{% if paginator.total_pages > 1 %}
+{% assign total_pages = main_count | plus: per_page | minus: 1 | divided_by: per_page %}
+{% if total_pages > 1 %}
 {% comment %}
   번호는 5개를 네모 칸으로 보여 주고, 지금 쪽을 가운데에 둔다.
   맨 앞(1~2쪽)과 맨 뒤(끝 두 쪽)에서는 처음 5개, 마지막 5개로 고정한다.
@@ -35,11 +59,11 @@ layout: default
 {% endcomment %}
 {% assign window_size = 5 %}
 {% assign page_path = site.paginate_path | default: '/page:num/' %}
-{% assign max_start = paginator.total_pages | minus: window_size | plus: 1 %}
-{% assign window_start = paginator.page | minus: 2 | at_most: max_start | at_least: 1 %}
-{% assign window_end = window_start | plus: window_size | minus: 1 | at_most: paginator.total_pages %}
-{% assign prev_jump = paginator.page | minus: window_size | at_least: 1 %}
-{% assign next_jump = paginator.page | plus: window_size | at_most: paginator.total_pages %}
+{% assign max_start = total_pages | minus: window_size | plus: 1 %}
+{% assign window_start = current_page | minus: 2 | at_most: max_start | at_least: 1 %}
+{% assign window_end = window_start | plus: window_size | minus: 1 | at_most: total_pages %}
+{% assign prev_jump = current_page | minus: window_size | at_least: 1 %}
+{% assign next_jump = current_page | plus: window_size | at_most: total_pages %}
 <nav class="pagination" aria-label="페이지">
   <div class="page-numbers">
     {% if window_start > 1 %}
@@ -47,14 +71,14 @@ layout: default
       <a class="page-more" href="{{ href | prepend: site.baseurl }}" aria-label="{{ prev_jump }}쪽으로 이동">...</a>
     {% endif %}
     {% for n in (window_start..window_end) %}
-      {% if n == paginator.page %}
+      {% if n == current_page %}
         <span class="page-number current" aria-current="page">{{ n }}</span>
       {% else %}
         {% if n == 1 %}{% assign href = '/' %}{% else %}{% assign href = page_path | replace: ':num', n %}{% endif %}
         <a class="page-number" href="{{ href | prepend: site.baseurl }}">{{ n }}</a>
       {% endif %}
     {% endfor %}
-    {% if window_end < paginator.total_pages %}
+    {% if window_end < total_pages %}
       {% assign href = page_path | replace: ':num', next_jump %}
       <a class="page-more" href="{{ href | prepend: site.baseurl }}" aria-label="{{ next_jump }}쪽으로 이동">...</a>
     {% endif %}

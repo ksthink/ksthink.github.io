@@ -1,0 +1,26 @@
+---
+layout: default
+title: GeekNews 데일리 요약
+description: "GeekNews에서 그날 눈에 띈 글을 골라 정리한 데일리 요약 모음."
+---
+
+{% include section-tabs.html current="news" %}
+
+{% assign news_posts = site.posts | where_exp: "post", "post.tags contains 'GeekNews'" %}
+<p class="news-intro">GeekNews에서 그날 눈에 띈 글을 골라 정리한 요약이에요. 모두 {{ news_posts.size }}편.</p>
+
+<ul class="news-list">
+  {% for post in news_posts %}
+    {% if post.title contains ' — ' %}
+      {% assign headline = post.title | split: ' — ' | last %}
+    {% else %}
+      {% assign headline = post.title %}
+    {% endif %}
+    <li class="news-item">
+      <a href="{{ post.url | relative_url }}">
+        <time datetime="{{ post.date | date_to_xmlschema }}" class="news-time">{{ post.date | date: "%Y년 %-m월 %-d일" }}</time>
+        <span class="news-title">{{ headline }}</span>
+      </a>
+    </li>
+  {% endfor %}
+</ul>

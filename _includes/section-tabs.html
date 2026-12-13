@@ -1,0 +1,10 @@
+{% comment %} 첫 화면과 /news/ 위의 탭. include.current 는 "posts" 또는 "news". {% endcomment %}
+<nav class="section-tabs" aria-label="글 종류">
+  {% if include.current == "posts" %}
+    <span class="section-tab current" aria-current="page">글</span>
+    <a class="section-tab" href="{{ "/news/" | relative_url }}">GeekNews 요약</a>
+  {% else %}
+    <a class="section-tab" href="{{ "/" | relative_url }}">글</a>
+    <span class="section-tab current" aria-current="page">GeekNews 요약</span>
+  {% endif %}
+</nav>
