@@ -63,12 +63,16 @@
   }
 }
 
-// 404 페이지
-.not-found {
+// 404 페이지 (.post p 의 왼쪽 정렬보다 우선하도록 .post 와 함께 쓴다)
+.post.not-found {
   text-align: center;
   padding: 3rem 0;
 
-  &-code {
+  p {
+    text-align: center;
+  }
+
+  .not-found-code {
     font-family: $display-font;
     font-weight: 700;
     font-size: 5rem;
@@ -76,7 +80,7 @@
     margin: 0 0 1rem;
   }
 
-  &-links {
+  .not-found-links {
     font-family: $display-font;
     font-weight: 700;
   }

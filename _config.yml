@@ -42,6 +42,7 @@ defaults:
       path: ""
     values:
       image: /assets/apple-touch-icon.png
-
-twitter:
-  card: summary
+      # 기본 그림이 작은 아이콘이라 큰 카드 대신 작은 카드로 보여 준다.
+      # (site 단에 twitter: 를 두면 없는 계정 @ 이 붙어서 글마다 지정한다.)
+      twitter:
+        card: summary
