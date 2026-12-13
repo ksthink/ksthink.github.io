@@ -1,0 +1,26 @@
+---
+layout: null
+---
+{%- comment -%}
+  jekyll-sitemap 은 이 파일이 있으면 자기 것을 만들지 않는다.
+  목록은 GeekNews 를 뺀 글로 나누므로(_layouts/home.html) 뒤쪽에 빈 쪽이 생기는데, 그 쪽을 여기서 거른다.
+{%- endcomment -%}
+{%- assign main_count = 0 -%}
+{%- for post in site.posts -%}
+  {%- unless post.tags contains 'GeekNews' -%}{%- assign main_count = main_count | plus: 1 -%}{%- endunless -%}
+{%- endfor -%}
+{%- assign last_page = main_count | plus: site.paginate | minus: 1 | divided_by: site.paginate -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% for post in site.posts %}{% unless post.sitemap == false -%}
+<url><loc>{{ post.url | absolute_url | xml_escape }}</loc><lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod></url>
+{% endunless %}{% endfor -%}
+{% for item in site.html_pages %}{% if item.sitemap == false %}{% continue %}{% endif -%}
+{%- assign prefix = item.url | slice: 0, 5 -%}
+{%- if prefix == '/page' -%}
+  {%- assign number = item.url | remove: '/page' | remove: 'index.html' | remove: '/' | plus: 0 -%}
+  {%- if number > last_page -%}{%- continue -%}{%- endif -%}
+{%- endif -%}
+<url><loc>{{ item.url | replace: '/index.html', '/' | absolute_url | xml_escape }}</loc></url>
+{% endfor -%}
+</urlset>
