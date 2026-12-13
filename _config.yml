@@ -3,6 +3,8 @@ title:          metaphr.dev
 description:    "언어와 언어를 연결합니다."
 url:            https://blog.metaphr.dev
 lang:           ko
+# 목록 2쪽부터 붙는 제목 앞말. 전체 쪽수는 GeekNews를 뺀 수와 달라서 적지 않는다.
+seo_paginator_message: "%<current>s쪽 · "
 
 # Author
 author:
