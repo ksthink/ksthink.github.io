@@ -4,14 +4,17 @@
   gap: 1.5rem;
   border-bottom: 1px solid $grey-2;
   margin: 1rem 0 0;
-  padding-bottom: .6rem;
   font-family: $display-font;
   font-weight: 700;
   font-size: 1.05rem;
 }
 
 .section-tab {
+  border-bottom: 3px solid transparent;
   color: $grey-1;
+  display: inline-block;
+  margin-bottom: -1px;
+  padding: 0 .1rem .5rem;
   text-decoration: none;
 
   &:hover {
@@ -20,8 +23,8 @@
   }
 
   &.current {
+    border-bottom-color: $default-shade;
     color: $default-shade;
-    box-shadow: 0 .6rem 0 -.35rem $default-shade;
   }
 }
 
