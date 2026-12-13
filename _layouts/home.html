@@ -23,23 +23,24 @@ layout: default
 
 {% if paginator.total_pages > 1 %}
 {% comment %}
-  번호는 5개씩 묶어 네모 칸으로 보여 준다.
-  앞뒤에 묶음이 더 있으면 ... 이 붙고, 누르면 그 묶음의 첫 쪽으로 간다.
+  번호는 5개를 네모 칸으로 보여 주고, 지금 쪽을 가운데에 둔다.
+  맨 앞(1~2쪽)과 맨 뒤(끝 두 쪽)에서는 처음 5개, 마지막 5개로 고정한다.
+  앞뒤에 쪽이 더 있으면 ... 이 붙고, 누르면 5쪽 앞이나 뒤로 간다.
 {% endcomment %}
-{% assign block_size = 5 %}
+{% assign window_size = 5 %}
 {% assign page_path = site.paginate_path | default: '/page:num/' %}
-{% assign block_start = paginator.page | minus: 1 | divided_by: block_size | times: block_size | plus: 1 %}
-{% assign block_end = block_start | plus: block_size | minus: 1 %}
-{% if block_end > paginator.total_pages %}{% assign block_end = paginator.total_pages %}{% endif %}
-{% assign prev_block = block_start | minus: block_size %}
-{% assign next_block = block_start | plus: block_size %}
+{% assign max_start = paginator.total_pages | minus: window_size | plus: 1 %}
+{% assign window_start = paginator.page | minus: 2 | at_most: max_start | at_least: 1 %}
+{% assign window_end = window_start | plus: window_size | minus: 1 | at_most: paginator.total_pages %}
+{% assign prev_jump = paginator.page | minus: window_size | at_least: 1 %}
+{% assign next_jump = paginator.page | plus: window_size | at_most: paginator.total_pages %}
 <nav class="pagination" aria-label="페이지">
   <div class="page-numbers">
-    {% if prev_block >= 1 %}
-      {% if prev_block == 1 %}{% assign href = '/' %}{% else %}{% assign href = page_path | replace: ':num', prev_block %}{% endif %}
-      <a class="page-more" href="{{ href | prepend: site.baseurl }}" aria-label="이전 {{ block_size }}쪽">...</a>
+    {% if window_start > 1 %}
+      {% if prev_jump == 1 %}{% assign href = '/' %}{% else %}{% assign href = page_path | replace: ':num', prev_jump %}{% endif %}
+      <a class="page-more" href="{{ href | prepend: site.baseurl }}" aria-label="{{ prev_jump }}쪽으로 이동">...</a>
     {% endif %}
-    {% for n in (block_start..block_end) %}
+    {% for n in (window_start..window_end) %}
       {% if n == paginator.page %}
         <span class="page-number current" aria-current="page">{{ n }}</span>
       {% else %}
@@ -47,9 +48,9 @@ layout: default
         <a class="page-number" href="{{ href | prepend: site.baseurl }}">{{ n }}</a>
       {% endif %}
     {% endfor %}
-    {% if next_block <= paginator.total_pages %}
-      {% assign href = page_path | replace: ':num', next_block %}
-      <a class="page-more" href="{{ href | prepend: site.baseurl }}" aria-label="다음 {{ block_size }}쪽">...</a>
+    {% if window_end < paginator.total_pages %}
+      {% assign href = page_path | replace: ':num', next_jump %}
+      <a class="page-more" href="{{ href | prepend: site.baseurl }}" aria-label="{{ next_jump }}쪽으로 이동">...</a>
     {% endif %}
   </div>
 </nav>
