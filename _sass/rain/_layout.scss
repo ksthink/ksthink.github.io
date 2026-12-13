@@ -16,6 +16,12 @@ footer,
 .nav {
   box-shadow: 0 2px 2px -2px $shadow-color;
 
+  // 검색 버튼 프레임이 아래 선에 붙지 않게 선만 8px 내린다. 본문 위치는 그대로다.
+  @media (max-width: 599px) {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+  }
+
   &-container {
     align-items: baseline;
     color: $default-color;
@@ -30,6 +36,7 @@ footer,
     // 35px doesn't fit "tech_blog | metaphr.dev" and the search button on a phone.
     @media (max-width: 599px) {
       font-size: clamp(15px, 4.8vw, 20px);
+      margin-bottom: 0;
     }
   }
 
@@ -48,6 +55,13 @@ footer {
   font-family: $sans-serif;
   padding: 2rem 0;
   text-align: center;
+
+  // metaphr.dev 하단과 같은 로고, 같은 크기(가운데, 저작권 표시 위).
+  .footer-logo {
+    height: auto;
+    margin: 2rem auto 1.5rem;
+    width: clamp(120px, 20vw, 168px);
+  }
 
   span {
     color: $default-color;

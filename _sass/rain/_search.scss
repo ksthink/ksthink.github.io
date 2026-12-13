@@ -1,23 +1,46 @@
-// 상단바 오른쪽 검색 버튼
+// 상단바 오른쪽 검색 버튼. 네모 프레임이 본문 오른쪽 끝에 맞는다.
 .nav-search {
-  @include transition(opacity .2s ease-out);
+  @include transition(color .15s ease-out, background-color .15s ease-out);
   align-items: center;
   align-self: center;
-  background: none;
-  border: 0;
+  background-color: transparent;
+  border: 2px solid $default-color;
+  border-radius: 0;
   color: $default-color;
   cursor: pointer;
   display: inline-flex;
   flex: none;
   height: 44px;
   justify-content: center;
-  // 누르는 칸은 44px, 아이콘은 본문 오른쪽 끝에 맞춘다.
-  margin: -6px -10px -6px auto;
+  margin: -6px 0 -6px auto;
   padding: 0;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
   width: 44px;
 
-  &:hover {
-    opacity: .6;
+  // 휴대폰에서는 프레임을 줄이되, 누르는 칸은 44px 을 지킨다.
+  @media (max-width: 599px) {
+    height: 34px;
+    width: 34px;
+
+    &::after {
+      content: '';
+      inset: -7px;
+      position: absolute;
+    }
+  }
+
+  // 터치 화면에서는 누른 뒤 반전이 남지 않게 마우스일 때만 적용한다.
+  @media (hover: hover) {
+    &:hover {
+      background-color: $default-color;
+      color: $background-color;
+    }
+  }
+
+  &:active {
+    background-color: $default-color;
+    color: $background-color;
   }
 
   svg {
@@ -140,7 +163,7 @@
   }
 
   mark {
-    background-color: rgba(255, 99, 71, .25);
+    background-color: tomato;
     color: inherit;
   }
 }
