@@ -28,7 +28,7 @@
   }
 
   document.querySelector('#search-page-input').value = query;
-  document.title = query + ' 검색 · ' + document.title.split(' · ').pop();
+  document.title = query + ' ' + document.title;
   status.textContent = '찾는 중…';
 
   // 글자 사이마다 공백을 허용한다: 홈서버 → 홈\s*서\s*버
