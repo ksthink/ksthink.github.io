@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "45 11 * * *" # 매일 11:45 UTC = 서울 20:45
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "시험 모드: 글을 써서 형식 검사까지만 하고 커밋·푸시는 하지 않음"
+        type: boolean
+        default: false
 
 concurrency:
   group: geeknews-daily
@@ -30,7 +35,9 @@ jobs:
           set -euo pipefail
           DATE=$(TZ=Asia/Seoul date +%F)
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
-          if [ -f "_posts/${DATE}-geeknews-daily.md" ]; then
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            echo "시험 모드: 커밋하지 않습니다."
+          elif [ -f "_posts/${DATE}-geeknews-daily.md" ]; then
             echo "오늘 글(_posts/${DATE}-geeknews-daily.md)이 이미 있어 끝냅니다."
             echo "skip=true" >> "$GITHUB_OUTPUT"
             exit 0
@@ -41,6 +48,7 @@ jobs:
           UA="Mozilla/5.0 (compatible; blog-digest/1.0)"
           curl -fsSL --retry 3 -A "$UA" https://news.hada.io/rss/news -o .geeknews-work/feed.xml
           curl -fsSL --retry 3 -A "$UA" https://news.hada.io/ -o .geeknews-work/front.html
+          if [ "${{ inputs.dry_run }}" = "true" ]; then rm -f "_posts/${DATE}-geeknews-daily.md"; fi
           echo "used ids: $(wc -l < .geeknews-work/used-ids.txt), feed: $(wc -c < .geeknews-work/feed.xml) bytes, front: $(wc -c < .geeknews-work/front.html) bytes"
 
       - name: 글 쓰기 (Claude)
@@ -80,9 +88,18 @@ jobs:
           CHANGED=$(git status --porcelain --untracked-files=all | grep -v ' \.geeknews-work/' | grep -v " ${F}$" || true)
           if [ -n "$CHANGED" ]; then echo "::error::예상 밖 변경: $CHANGED"; exit 1; fi
           wc -m "$F"
+          { echo "## ${F}"; echo; echo '````markdown'; cat "$F"; echo '````'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 시험 결과 보관
+        if: steps.prep.outputs.skip == 'false' && inputs.dry_run
+        uses: actions/upload-artifact@v4
+        with:
+          name: geeknews-dry-run
+          path: _posts/${{ steps.prep.outputs.date }}-geeknews-daily.md
+          retention-days: 3
 
       - name: 커밋과 푸시
-        if: steps.prep.outputs.skip == 'false'
+        if: steps.prep.outputs.skip == 'false' && !inputs.dry_run
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -96,14 +113,14 @@ jobs:
           git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }
 
       - name: Pages 빌드 요청
-        if: steps.prep.outputs.skip == 'false'
+        if: steps.prep.outputs.skip == 'false' && !inputs.dry_run
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
 
       - name: 공개 주소 확인
-        if: steps.prep.outputs.skip == 'false'
+        if: steps.prep.outputs.skip == 'false' && !inputs.dry_run
         run: |
           DATE="${{ steps.prep.outputs.date }}"
           URL="https://blog.metaphr.dev/${DATE}/geeknews-daily-${DATE}"
