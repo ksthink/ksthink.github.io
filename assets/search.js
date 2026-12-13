@@ -20,8 +20,8 @@
 
   var status = document.querySelector('.search-status');
   var query = (new URLSearchParams(location.search).get('q') || '').normalize('NFC').trim();
-  // 띄어 쓴 낱말이 모두 들어 있는 글만 찾는다.
-  var terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  // 띄어 쓴 낱말이 모두 들어 있는 글만 찾는다. 글 쪽의 띄어쓰기는 무시한다.
+  var terms = query.split(/\s+/).filter(Boolean);
   if (!terms.length) {
     status.textContent = '검색어를 입력하세요.';
     return;
@@ -31,11 +31,12 @@
   document.title = query + ' 검색 · ' + document.title.split(' · ').pop();
   status.textContent = '찾는 중…';
 
-  var pattern = new RegExp('(' + terms.slice().sort(function (a, b) {
-    return b.length - a.length;
-  }).map(function (term) {
-    return term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  }).join('|') + ')', 'gi');
+  // 글자 사이마다 공백을 허용한다: 홈서버 → 홈\s*서\s*버
+  var patterns = terms.map(function (term) {
+    return new RegExp(Array.from(term).map(function (char) {
+      return char.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }).join('\\s*'), 'gi');
+  });
 
   fetch(results.dataset.index).then(function (response) {
     if (!response.ok) throw new Error(response.status);
@@ -54,20 +55,53 @@
     status.textContent = '검색 목록을 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
   });
 
-  // 제목에 있으면 맨 앞, 그다음 태그, 그다음 본문. 점수가 같으면 최근 글부터.
+  // 한 낱말이 나오는 자리들. 공백을 사이에 둔 일치(loose)는 낱말 첫머리에서 시작해야 하고,
+  // 영문·숫자로 끝나면 낱말 끝이어야 한다. 그래야 RAG 가 "for agents" 에 걸리지 않는다.
+  function find(pattern, text) {
+    var ranges = [];
+    var match;
+    pattern.lastIndex = 0;
+    while ((match = pattern.exec(text))) {
+      var start = match.index;
+      var end = start + match[0].length;
+      var loose = /\s/.test(match[0]);
+      if (loose && (/[\p{L}\p{N}]/u.test(text.charAt(start - 1)) || /[a-z0-9]{2}/i.test(text.slice(end - 1, end + 1)))) {
+        pattern.lastIndex = start + 1;
+        continue;
+      }
+      ranges.push({ start: start, end: end, loose: loose });
+    }
+    return ranges;
+  }
+
+  function findAll(text) {
+    return patterns.reduce(function (all, pattern) {
+      return all.concat(find(pattern, text));
+    }, []).sort(function (a, b) {
+      return a.start - b.start || b.end - a.end;
+    });
+  }
+
+  function isExact(range) {
+    return !range.loose;
+  }
+
+  // 제목에 있으면 맨 앞, 그다음 태그, 그다음 본문. 띄어쓰기가 다른 일치는 절반만 친다.
+  // 점수가 같으면 최근 글부터.
   function score(post, order) {
     var content = decode(post.content).normalize('NFC');
     var title = post.title.normalize('NFC');
     var fields = [
-      [title.toLowerCase(), 100],
-      [(post.tags || []).join(' ').normalize('NFC').toLowerCase(), 10],
-      [content.toLowerCase(), 1]
+      [title, 100],
+      [(post.tags || []).join(', ').normalize('NFC'), 10],
+      [content, 1]
     ];
     var total = 0;
-    for (var i = 0; i < terms.length; i++) {
+    for (var i = 0; i < patterns.length; i++) {
       var best = 0;
       fields.forEach(function (field) {
-        if (field[0].indexOf(terms[i]) !== -1) best = Math.max(best, field[1]);
+        var ranges = find(patterns[i], field[0]);
+        if (ranges.length) best = Math.max(best, ranges.some(isExact) ? field[1] : field[1] / 2);
       });
       if (!best) return null;
       total += best;
@@ -83,7 +117,9 @@
   }
 
   function excerpt(content) {
-    var at = content.search(pattern);
+    var ranges = findAll(content);
+    var first = ranges.find(isExact) || ranges[0];
+    var at = first ? first.start : 0;
     var start = at > 60 ? at - 60 : 0;
     var end = start + 200;
     return (start ? '… ' : '') + content.slice(start, end).trim() + (end < content.length ? ' …' : '');
@@ -100,10 +136,14 @@
   }
 
   function highlight(parent, text) {
-    // 괄호로 묶은 정규식으로 나누면 홀수 번째가 검색어다.
-    text.split(pattern).forEach(function (part, i) {
-      parent.appendChild(i % 2 ? element('mark') : document.createTextNode('')).textContent = part;
+    var at = 0;
+    findAll(text).forEach(function (range) {
+      if (range.start < at) return;
+      parent.appendChild(document.createTextNode(text.slice(at, range.start)));
+      parent.appendChild(element('mark')).textContent = text.slice(range.start, range.end);
+      at = range.end;
     });
+    parent.appendChild(document.createTextNode(text.slice(at)));
   }
 
   function element(tag, className) {
