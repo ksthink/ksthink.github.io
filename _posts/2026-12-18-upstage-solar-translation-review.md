@@ -126,6 +126,27 @@ Pro 4가 세 항목 모두 1등이었고, 30건 중 19건에서 가장 좋은 �
 
 의심 번역이 475칸에서 176칸으로 줄었다. 결과는 CSV에 넣고 검색용 임베딩도 새로 만들었다.
 
+## 결과물 예시
+
+**책 소개: 『There's a witch in your book』**
+
+> **원문:** HOCUS POCUS! There's a witch in your book and she's making a terrible mess. Can you use your own magic to show Messy Witch who's boss and help her keep your book tidy? … Also in this series: There's a Monster in Your Book, There's a Dragon in Your Book …
+
+> **처음 번역 (v1):** 《There's a witch in your book》는 책 속에 들어온 마녀가 엉망진창으로 만들어 놓은 상황을, 독자가 직접 마법을 부려 정리하며 책을 깔끔하게 유지하도록 돕는 상호작용 그림책입니다. 독자가 책 속 인물에게 말을 걸고 행동을 따라 하며 읽도록 구성되어 있어 … 같은 시리즈에는 몬스터, 드래곤, 외계인, 엘프, 슈퍼히어로가 등장하는 책들이 있으며 …
+
+> **최종 번역 (v2.2):** 책 속에 마녀가 들어와 엉망진창으로 만들어 놓습니다. 독자가 직접 마법을 써서 지저분한 마녀에게 누가 더 센지 보여 주고, 책이 깔끔하게 정리되도록 도와줄 수 있을까요?
+> 상상력이 큰 아이들을 위한 상호작용 모험입니다. 이 시리즈에는 괴물, 용, 외계인, 요정, 슈퍼히어로가 등장하는 책도 있습니다.
+
+처음 번역은 원문에 없는 "말을 걸고 행동을 따라 하며 읽도록 구성"이라는 설명을 덧붙였고, 첫 문장이 길게 꼬였다. 최종 번역은 원문의 질문하는 말투를 살리고, 몬스터·드래곤·엘프도 괴물·용·요정으로 자연스럽게 옮겼다.
+
+**독자 리뷰: 『Diary of a Pug 5: Scaredy-Pug』**
+
+> **원문:** I will from time to time add children's books to my reviews due to reading together with my daughter. I enjoyed this book, it was a quick format with an interesting story. It's was a great level of reading for my first grader. Belle's review: She enjoyed the banter between Bub and duchess and how they reacted to the ghost. She also enjoyed the ending.
+
+> **최종 번역:** 《Diary of a Pug. 5, Scaredy-Pug》는 읽기 속도가 빠른 구성에 흥미로운 이야기를 담은 어린이 책이다. 초등학교 1학년 수준의 읽기에 알맞은 분량이다. 책에서는 Bub과 Duchess가 주고받는 대화와 유령을 대하는 두 인물의 반응이 재미를 주며, 결말도 만족스럽게 마무리된다.
+
+"딸과 함께 읽는다"는 리뷰어의 사정은 빼고, 책을 고르는 데 필요한 정보(읽기 수준, 재미 요소)만 남겼다. 다만 캐릭터 이름 Bub과 Duchess는 영어 그대로 남았다. 재검사에서 아직 잡히는 176칸이 대개 이런 경우다.
+
 ## 7. 가성비는 어떨까: mini, Pro 4, Sonnet 5.5
 
 이번 작업에서 실제로 쓴 토큰(입력 약 665만, 출력 약 107만)에 모델별 현재 요금을 곱해 봤다. 요금은 2026-12-18 기준, 100만 토큰당 달러다.
