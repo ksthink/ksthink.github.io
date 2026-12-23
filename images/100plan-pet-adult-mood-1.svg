@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -6 24 24" width="96" height="96" shape-rendering="crispEdges"><style>.pet{shape-rendering:crispEdges;overflow:visible}
+.b,.e,.fx,.m{transform-box:fill-box}
+.b{transform-origin:50% 100%}
+.sp{transform-box:fill-box;transform-origin:50% 100%;animation:spr 1.6s steps(1) infinite}
+.a-jump .sp,.a-run .sp,.a-eat .sp,.tapA .sp,.tapB .sp{animation-duration:.5s}
+.a-sleepy .sp,.a-droop .sp{animation-duration:2.6s}
+.e{transform-origin:50% 50%;animation:blink 3.4s steps(1) infinite}
+.a-idle .b{animation:hop 1.2s steps(1) infinite}
+.a-jump .b{animation:jump .9s steps(1) infinite}
+.a-sleepy .b{animation:bob 2.4s steps(1) infinite}
+.a-droop .b{animation:droop 2.8s steps(1) infinite}
+.a-eat .b{animation:hop .6s steps(1) infinite}
+.a-eat .m{animation:chomp .6s steps(1) infinite;transform-origin:50% 0}
+.a-nod .b{animation:nod 1.4s steps(1) infinite}
+.a-run .b{animation:run .4s steps(1) infinite}
+.a-wob .b{animation:wob 1.8s steps(1) infinite}
+.a-roll .b{transform-origin:50% 60%;animation:roll 1s steps(4) infinite}
+.a-shiver .b{animation:shiver .3s steps(1) infinite}
+.a-waddle .b{animation:waddle .8s steps(1) infinite}
+.a-proud .b{animation:proud 1.6s steps(1) infinite}
+.a-float .b{animation:float 2.4s steps(1) infinite}
+.a-spin .b{transform-origin:50% 50%;animation:spin .8s steps(1) infinite}
+.a-sway .b{animation:sway 2s steps(1) infinite}
+.f-rise{animation:rise 1.2s steps(4) infinite}
+.f-drop{animation:drop 1.4s steps(4) infinite}
+.f-feed{animation:feed 1.2s steps(6) infinite}
+.f-dust{animation:dust .4s steps(2) infinite}
+.f-flap{transform-origin:0 50%;animation:flap .5s steps(1) infinite}
+.f-twinkle{animation:twinkle 1s steps(1) infinite}
+.f-fall{animation:fall 1.6s steps(4) infinite}
+.f-fall2{animation:fall 1.6s steps(4) -.8s infinite}
+.f-pulse{transform-origin:0 100%;animation:pulse 1.6s steps(3) infinite}
+.f-bob{animation:fbob 1s steps(1) infinite}
+.f-nod{animation:nod 1.4s steps(1) infinite}
+.tapA .b{animation:pat1 .7s steps(1)!important}
+.tapB .b{animation:pat2 .7s steps(1)!important}
+@keyframes spr{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes blink{0%,90%,100%{transform:none}92%,95%{transform:scaleY(.25)}}
+@keyframes hop{0%,100%{transform:none}25%{transform:scale(1.08,.9)}50%{transform:translateY(-1px)}}
+@keyframes jump{0%,100%{transform:none}20%{transform:scale(1.12,.86)}40%{transform:translateY(-3px) scale(.94,1.08)}60%{transform:translateY(-2px)}80%{transform:scale(1.06,.94)}}
+@keyframes bob{0%,100%{transform:none}50%{transform:scale(1.04,.96)}}
+@keyframes droop{0%,100%{transform:scale(1.03,.95)}50%{transform:scale(1.05,.93)}}
+@keyframes chomp{0%,100%{transform:none}50%{transform:scaleY(2)}}
+@keyframes nod{0%,100%{transform:none}50%{transform:rotate(6deg)}}
+@keyframes run{0%{transform:translateX(-1px) rotate(-6deg)}50%{transform:translateX(1px) translateY(-1px) rotate(-6deg)}}
+@keyframes wob{0%,55%,100%{transform:none}65%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}85%{transform:rotate(-5deg)}}
+@keyframes roll{to{transform:rotate(360deg)}}
+@keyframes shiver{0%{transform:translateX(-.5px)}50%{transform:translateX(.5px)}}
+@keyframes waddle{0%{transform:rotate(-8deg) translateX(-1px)}50%{transform:rotate(8deg) translateX(1px) translateY(-1px)}}
+@keyframes proud{0%,100%{transform:none}50%{transform:scale(1.06,1.1)}}
+@keyframes float{0%,100%{transform:none}50%{transform:translateY(-2px)}}
+@keyframes spin{0%{transform:none}25%{transform:translateY(-2px) scaleX(.5)}50%{transform:translateY(-3px) scaleX(-1)}75%{transform:translateY(-2px) scaleX(-.5)}}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes rise{from{transform:translateY(0);opacity:1}to{transform:translateY(-6px);opacity:0}}
+@keyframes drop{from{transform:translateY(0);opacity:1}to{transform:translateY(4px);opacity:0}}
+@keyframes feed{from{transform:translateX(0)}to{transform:translateX(-5px);opacity:.2}}
+@keyframes dust{from{transform:translateX(0);opacity:1}to{transform:translateX(-3px);opacity:0}}
+@keyframes flap{0%{transform:none}50%{transform:scaleX(.7)}}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes fall{from{transform:translateY(-2px);opacity:1}to{transform:translateY(6px);opacity:0}}
+@keyframes pulse{from{transform:scale(.6)}to{transform:scale(1.4)}}
+@keyframes fbob{0%,100%{transform:none}50%{transform:translateY(-1px)}}
+@keyframes pat1{0%{transform:scale(1.2,.8)}30%{transform:translateY(-4px) scale(.9,1.1)}60%{transform:translateY(-1px)}100%{transform:none}}
+@keyframes pat2{0%{transform:scale(1.2,.8)}30%{transform:translateY(-4px) scale(.9,1.1)}60%{transform:translateY(-1px)}100%{transform:none}}</style><rect x="-4" y="-6" width="24" height="24" fill="#f4ead8"/><path d="M-1 15h18v2h-18z" fill="#ffd9cf"/><g class="pet a-sway"><g class="b"><path d="M3 4h10v1h-10zM2 5h12v1h-12zM1 6h14v1h-14zM1 7h14v1h-14zM1 8h14v1h-14zM1 9h14v1h-14zM2 10h12v1h-12zM1 11h1v1h-1zM3 11h10v1h-10zM14 11h1v1h-1zM2 12h12v1h-12zM4 14h2v1h-2zM10 14h2v1h-2z" fill="#fff"/><path d="M3 0h1v1h-1zM5 0h1v1h-1zM7 0h2v1h-2zM10 0h1v1h-1zM12 0h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM7 1h2v1h-2zM10 1h1v1h-1zM12 1h1v1h-1zM3 2h1v1h-1zM12 2h1v1h-1zM3 3h10v1h-10zM2 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM0 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM15 9h1v1h-1zM0 10h2v1h-2zM14 10h2v1h-2zM0 11h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM2 13h12v1h-12zM3 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM12 14h1v1h-1zM3 15h4v1h-4zM9 15h4v1h-4z" fill="#1f2328"/><g><path d="M4 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM4 2h8v1h-8z" fill="#ffb3a7"/></g><g transform="translate(4 7)"><path d="M-2 2h2v1h-2zM8 2h2v1h-2z" fill="#ffb3a7"/><path class="e" d="M0 1h1v1h-1zM7 1h1v1h-1z" fill="#1f2328"/><path class="m" d="M2 3h4v1h-4z" fill="#1f2328"/></g></g><g transform="translate(13 -1)"><path class="fx f-twinkle" d="M0 0h1v1h-1zM2 0h1v1h-1zM4 0h1v1h-1z" fill="#8c959f"/></g></g></svg>
