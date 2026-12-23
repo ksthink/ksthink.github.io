@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "100일 플랜 대시보드 제작기: 기록은 말로 하고, 화면은 보기만 한다"
+title: "말로 기록하고 캐릭터가 자라는 100일 플랜"
 date: 2026-12-23
 slug: 100plan-dashboard-making
 tags: [100일플랜, 대시보드, MCP, Claude, Vercel, Supabase, WebAuthn, 다마고치, 픽셀아트]
